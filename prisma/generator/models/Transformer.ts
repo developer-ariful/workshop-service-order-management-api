@@ -245,6 +245,10 @@ export type TransformerWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Transformer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Transformer"> | Date | string
   manufacturer?: Prisma.XOR<Prisma.ManufacturerScalarRelationFilter, Prisma.ManufacturerWhereInput>
+  transformerReceivings?: Prisma.TransformerReceivingListRelationFilter
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsListRelationFilter
+  serviceOrders?: Prisma.ServiceOrderListRelationFilter
+  oilTests?: Prisma.OilTestListRelationFilter
 }
 
 export type TransformerOrderByWithRelationInput = {
@@ -257,6 +261,10 @@ export type TransformerOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   manufacturer?: Prisma.ManufacturerOrderByWithRelationInput
+  transformerReceivings?: Prisma.TransformerReceivingOrderByRelationAggregateInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsOrderByRelationAggregateInput
+  serviceOrders?: Prisma.ServiceOrderOrderByRelationAggregateInput
+  oilTests?: Prisma.OilTestOrderByRelationAggregateInput
 }
 
 export type TransformerWhereUniqueInput = Prisma.AtLeast<{
@@ -273,6 +281,10 @@ export type TransformerWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Transformer"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Transformer"> | Date | string
   manufacturer?: Prisma.XOR<Prisma.ManufacturerScalarRelationFilter, Prisma.ManufacturerWhereInput>
+  transformerReceivings?: Prisma.TransformerReceivingListRelationFilter
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsListRelationFilter
+  serviceOrders?: Prisma.ServiceOrderListRelationFilter
+  oilTests?: Prisma.OilTestListRelationFilter
 }, "id" | "manufacturerId_serial">
 
 export type TransformerOrderByWithAggregationInput = {
@@ -314,6 +326,10 @@ export type TransformerCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   manufacturer: Prisma.ManufacturerCreateNestedOneWithoutTransformersInput
+  transformerReceivings?: Prisma.TransformerReceivingCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestCreateNestedManyWithoutTransformerInput
 }
 
 export type TransformerUncheckedCreateInput = {
@@ -325,6 +341,10 @@ export type TransformerUncheckedCreateInput = {
   manufactureYear: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestUncheckedCreateNestedManyWithoutTransformerInput
 }
 
 export type TransformerUpdateInput = {
@@ -336,6 +356,10 @@ export type TransformerUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   manufacturer?: Prisma.ManufacturerUpdateOneRequiredWithoutTransformersNestedInput
+  transformerReceivings?: Prisma.TransformerReceivingUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUpdateManyWithoutTransformerNestedInput
 }
 
 export type TransformerUncheckedUpdateInput = {
@@ -347,6 +371,10 @@ export type TransformerUncheckedUpdateInput = {
   manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUncheckedUpdateManyWithoutTransformerNestedInput
 }
 
 export type TransformerCreateManyInput = {
@@ -439,6 +467,11 @@ export type TransformerSumOrderByAggregateInput = {
   manufactureYear?: Prisma.SortOrder
 }
 
+export type TransformerScalarRelationFilter = {
+  is?: Prisma.TransformerWhereInput
+  isNot?: Prisma.TransformerWhereInput
+}
+
 export type TransformerCreateNestedManyWithoutManufacturerInput = {
   create?: Prisma.XOR<Prisma.TransformerCreateWithoutManufacturerInput, Prisma.TransformerUncheckedCreateWithoutManufacturerInput> | Prisma.TransformerCreateWithoutManufacturerInput[] | Prisma.TransformerUncheckedCreateWithoutManufacturerInput[]
   connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutManufacturerInput | Prisma.TransformerCreateOrConnectWithoutManufacturerInput[]
@@ -501,6 +534,62 @@ export type IntFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type TransformerCreateNestedOneWithoutTransformerReceivingsInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutTransformerReceivingsInput, Prisma.TransformerUncheckedCreateWithoutTransformerReceivingsInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutTransformerReceivingsInput
+  connect?: Prisma.TransformerWhereUniqueInput
+}
+
+export type TransformerUpdateOneRequiredWithoutTransformerReceivingsNestedInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutTransformerReceivingsInput, Prisma.TransformerUncheckedCreateWithoutTransformerReceivingsInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutTransformerReceivingsInput
+  upsert?: Prisma.TransformerUpsertWithoutTransformerReceivingsInput
+  connect?: Prisma.TransformerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TransformerUpdateToOneWithWhereWithoutTransformerReceivingsInput, Prisma.TransformerUpdateWithoutTransformerReceivingsInput>, Prisma.TransformerUncheckedUpdateWithoutTransformerReceivingsInput>
+}
+
+export type TransformerCreateNestedOneWithoutSalvageDamageDetailsInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutSalvageDamageDetailsInput, Prisma.TransformerUncheckedCreateWithoutSalvageDamageDetailsInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutSalvageDamageDetailsInput
+  connect?: Prisma.TransformerWhereUniqueInput
+}
+
+export type TransformerUpdateOneRequiredWithoutSalvageDamageDetailsNestedInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutSalvageDamageDetailsInput, Prisma.TransformerUncheckedCreateWithoutSalvageDamageDetailsInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutSalvageDamageDetailsInput
+  upsert?: Prisma.TransformerUpsertWithoutSalvageDamageDetailsInput
+  connect?: Prisma.TransformerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TransformerUpdateToOneWithWhereWithoutSalvageDamageDetailsInput, Prisma.TransformerUpdateWithoutSalvageDamageDetailsInput>, Prisma.TransformerUncheckedUpdateWithoutSalvageDamageDetailsInput>
+}
+
+export type TransformerCreateNestedOneWithoutServiceOrdersInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutServiceOrdersInput, Prisma.TransformerUncheckedCreateWithoutServiceOrdersInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutServiceOrdersInput
+  connect?: Prisma.TransformerWhereUniqueInput
+}
+
+export type TransformerUpdateOneRequiredWithoutServiceOrdersNestedInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutServiceOrdersInput, Prisma.TransformerUncheckedCreateWithoutServiceOrdersInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutServiceOrdersInput
+  upsert?: Prisma.TransformerUpsertWithoutServiceOrdersInput
+  connect?: Prisma.TransformerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TransformerUpdateToOneWithWhereWithoutServiceOrdersInput, Prisma.TransformerUpdateWithoutServiceOrdersInput>, Prisma.TransformerUncheckedUpdateWithoutServiceOrdersInput>
+}
+
+export type TransformerCreateNestedOneWithoutOilTestsInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutOilTestsInput, Prisma.TransformerUncheckedCreateWithoutOilTestsInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutOilTestsInput
+  connect?: Prisma.TransformerWhereUniqueInput
+}
+
+export type TransformerUpdateOneRequiredWithoutOilTestsNestedInput = {
+  create?: Prisma.XOR<Prisma.TransformerCreateWithoutOilTestsInput, Prisma.TransformerUncheckedCreateWithoutOilTestsInput>
+  connectOrCreate?: Prisma.TransformerCreateOrConnectWithoutOilTestsInput
+  upsert?: Prisma.TransformerUpsertWithoutOilTestsInput
+  connect?: Prisma.TransformerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TransformerUpdateToOneWithWhereWithoutOilTestsInput, Prisma.TransformerUpdateWithoutOilTestsInput>, Prisma.TransformerUncheckedUpdateWithoutOilTestsInput>
+}
+
 export type TransformerCreateWithoutManufacturerInput = {
   id?: string
   serial: string
@@ -509,6 +598,10 @@ export type TransformerCreateWithoutManufacturerInput = {
   manufactureYear: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  transformerReceivings?: Prisma.TransformerReceivingCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestCreateNestedManyWithoutTransformerInput
 }
 
 export type TransformerUncheckedCreateWithoutManufacturerInput = {
@@ -519,6 +612,10 @@ export type TransformerUncheckedCreateWithoutManufacturerInput = {
   manufactureYear: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestUncheckedCreateNestedManyWithoutTransformerInput
 }
 
 export type TransformerCreateOrConnectWithoutManufacturerInput = {
@@ -561,6 +658,294 @@ export type TransformerScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Transformer"> | Date | string
 }
 
+export type TransformerCreateWithoutTransformerReceivingsInput = {
+  id?: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  manufacturer: Prisma.ManufacturerCreateNestedOneWithoutTransformersInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerUncheckedCreateWithoutTransformerReceivingsInput = {
+  id?: string
+  manufacturerId: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestUncheckedCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerCreateOrConnectWithoutTransformerReceivingsInput = {
+  where: Prisma.TransformerWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutTransformerReceivingsInput, Prisma.TransformerUncheckedCreateWithoutTransformerReceivingsInput>
+}
+
+export type TransformerUpsertWithoutTransformerReceivingsInput = {
+  update: Prisma.XOR<Prisma.TransformerUpdateWithoutTransformerReceivingsInput, Prisma.TransformerUncheckedUpdateWithoutTransformerReceivingsInput>
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutTransformerReceivingsInput, Prisma.TransformerUncheckedCreateWithoutTransformerReceivingsInput>
+  where?: Prisma.TransformerWhereInput
+}
+
+export type TransformerUpdateToOneWithWhereWithoutTransformerReceivingsInput = {
+  where?: Prisma.TransformerWhereInput
+  data: Prisma.XOR<Prisma.TransformerUpdateWithoutTransformerReceivingsInput, Prisma.TransformerUncheckedUpdateWithoutTransformerReceivingsInput>
+}
+
+export type TransformerUpdateWithoutTransformerReceivingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  manufacturer?: Prisma.ManufacturerUpdateOneRequiredWithoutTransformersNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUpdateManyWithoutTransformerNestedInput
+}
+
+export type TransformerUncheckedUpdateWithoutTransformerReceivingsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  manufacturerId?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUncheckedUpdateManyWithoutTransformerNestedInput
+}
+
+export type TransformerCreateWithoutSalvageDamageDetailsInput = {
+  id?: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  manufacturer: Prisma.ManufacturerCreateNestedOneWithoutTransformersInput
+  transformerReceivings?: Prisma.TransformerReceivingCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerUncheckedCreateWithoutSalvageDamageDetailsInput = {
+  id?: string
+  manufacturerId: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestUncheckedCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerCreateOrConnectWithoutSalvageDamageDetailsInput = {
+  where: Prisma.TransformerWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutSalvageDamageDetailsInput, Prisma.TransformerUncheckedCreateWithoutSalvageDamageDetailsInput>
+}
+
+export type TransformerUpsertWithoutSalvageDamageDetailsInput = {
+  update: Prisma.XOR<Prisma.TransformerUpdateWithoutSalvageDamageDetailsInput, Prisma.TransformerUncheckedUpdateWithoutSalvageDamageDetailsInput>
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutSalvageDamageDetailsInput, Prisma.TransformerUncheckedCreateWithoutSalvageDamageDetailsInput>
+  where?: Prisma.TransformerWhereInput
+}
+
+export type TransformerUpdateToOneWithWhereWithoutSalvageDamageDetailsInput = {
+  where?: Prisma.TransformerWhereInput
+  data: Prisma.XOR<Prisma.TransformerUpdateWithoutSalvageDamageDetailsInput, Prisma.TransformerUncheckedUpdateWithoutSalvageDamageDetailsInput>
+}
+
+export type TransformerUpdateWithoutSalvageDamageDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  manufacturer?: Prisma.ManufacturerUpdateOneRequiredWithoutTransformersNestedInput
+  transformerReceivings?: Prisma.TransformerReceivingUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUpdateManyWithoutTransformerNestedInput
+}
+
+export type TransformerUncheckedUpdateWithoutSalvageDamageDetailsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  manufacturerId?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUncheckedUpdateManyWithoutTransformerNestedInput
+}
+
+export type TransformerCreateWithoutServiceOrdersInput = {
+  id?: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  manufacturer: Prisma.ManufacturerCreateNestedOneWithoutTransformersInput
+  transformerReceivings?: Prisma.TransformerReceivingCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerUncheckedCreateWithoutServiceOrdersInput = {
+  id?: string
+  manufacturerId: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedCreateNestedManyWithoutTransformerInput
+  oilTests?: Prisma.OilTestUncheckedCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerCreateOrConnectWithoutServiceOrdersInput = {
+  where: Prisma.TransformerWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutServiceOrdersInput, Prisma.TransformerUncheckedCreateWithoutServiceOrdersInput>
+}
+
+export type TransformerUpsertWithoutServiceOrdersInput = {
+  update: Prisma.XOR<Prisma.TransformerUpdateWithoutServiceOrdersInput, Prisma.TransformerUncheckedUpdateWithoutServiceOrdersInput>
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutServiceOrdersInput, Prisma.TransformerUncheckedCreateWithoutServiceOrdersInput>
+  where?: Prisma.TransformerWhereInput
+}
+
+export type TransformerUpdateToOneWithWhereWithoutServiceOrdersInput = {
+  where?: Prisma.TransformerWhereInput
+  data: Prisma.XOR<Prisma.TransformerUpdateWithoutServiceOrdersInput, Prisma.TransformerUncheckedUpdateWithoutServiceOrdersInput>
+}
+
+export type TransformerUpdateWithoutServiceOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  manufacturer?: Prisma.ManufacturerUpdateOneRequiredWithoutTransformersNestedInput
+  transformerReceivings?: Prisma.TransformerReceivingUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUpdateManyWithoutTransformerNestedInput
+}
+
+export type TransformerUncheckedUpdateWithoutServiceOrdersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  manufacturerId?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUncheckedUpdateManyWithoutTransformerNestedInput
+}
+
+export type TransformerCreateWithoutOilTestsInput = {
+  id?: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  manufacturer: Prisma.ManufacturerCreateNestedOneWithoutTransformersInput
+  transformerReceivings?: Prisma.TransformerReceivingCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerUncheckedCreateWithoutOilTestsInput = {
+  id?: string
+  manufacturerId: string
+  serial: string
+  kva: runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase: $Enums.TransformerPhase
+  manufactureYear: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedCreateNestedManyWithoutTransformerInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedCreateNestedManyWithoutTransformerInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedCreateNestedManyWithoutTransformerInput
+}
+
+export type TransformerCreateOrConnectWithoutOilTestsInput = {
+  where: Prisma.TransformerWhereUniqueInput
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutOilTestsInput, Prisma.TransformerUncheckedCreateWithoutOilTestsInput>
+}
+
+export type TransformerUpsertWithoutOilTestsInput = {
+  update: Prisma.XOR<Prisma.TransformerUpdateWithoutOilTestsInput, Prisma.TransformerUncheckedUpdateWithoutOilTestsInput>
+  create: Prisma.XOR<Prisma.TransformerCreateWithoutOilTestsInput, Prisma.TransformerUncheckedCreateWithoutOilTestsInput>
+  where?: Prisma.TransformerWhereInput
+}
+
+export type TransformerUpdateToOneWithWhereWithoutOilTestsInput = {
+  where?: Prisma.TransformerWhereInput
+  data: Prisma.XOR<Prisma.TransformerUpdateWithoutOilTestsInput, Prisma.TransformerUncheckedUpdateWithoutOilTestsInput>
+}
+
+export type TransformerUpdateWithoutOilTestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  manufacturer?: Prisma.ManufacturerUpdateOneRequiredWithoutTransformersNestedInput
+  transformerReceivings?: Prisma.TransformerReceivingUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUpdateManyWithoutTransformerNestedInput
+}
+
+export type TransformerUncheckedUpdateWithoutOilTestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  manufacturerId?: Prisma.StringFieldUpdateOperationsInput | string
+  serial?: Prisma.StringFieldUpdateOperationsInput | string
+  kva?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  phase?: Prisma.EnumTransformerPhaseFieldUpdateOperationsInput | $Enums.TransformerPhase
+  manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedUpdateManyWithoutTransformerNestedInput
+}
+
 export type TransformerCreateManyManufacturerInput = {
   id?: string
   serial: string
@@ -579,6 +964,10 @@ export type TransformerUpdateWithoutManufacturerInput = {
   manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUpdateManyWithoutTransformerNestedInput
 }
 
 export type TransformerUncheckedUpdateWithoutManufacturerInput = {
@@ -589,6 +978,10 @@ export type TransformerUncheckedUpdateWithoutManufacturerInput = {
   manufactureYear?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transformerReceivings?: Prisma.TransformerReceivingUncheckedUpdateManyWithoutTransformerNestedInput
+  salvageDamageDetails?: Prisma.SalvageDamageDetailsUncheckedUpdateManyWithoutTransformerNestedInput
+  serviceOrders?: Prisma.ServiceOrderUncheckedUpdateManyWithoutTransformerNestedInput
+  oilTests?: Prisma.OilTestUncheckedUpdateManyWithoutTransformerNestedInput
 }
 
 export type TransformerUncheckedUpdateManyWithoutManufacturerInput = {
@@ -602,6 +995,62 @@ export type TransformerUncheckedUpdateManyWithoutManufacturerInput = {
 }
 
 
+/**
+ * Count Type TransformerCountOutputType
+ */
+
+export type TransformerCountOutputType = {
+  transformerReceivings: number
+  salvageDamageDetails: number
+  serviceOrders: number
+  oilTests: number
+}
+
+export type TransformerCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  transformerReceivings?: boolean | TransformerCountOutputTypeCountTransformerReceivingsArgs
+  salvageDamageDetails?: boolean | TransformerCountOutputTypeCountSalvageDamageDetailsArgs
+  serviceOrders?: boolean | TransformerCountOutputTypeCountServiceOrdersArgs
+  oilTests?: boolean | TransformerCountOutputTypeCountOilTestsArgs
+}
+
+/**
+ * TransformerCountOutputType without action
+ */
+export type TransformerCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TransformerCountOutputType
+   */
+  select?: Prisma.TransformerCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TransformerCountOutputType without action
+ */
+export type TransformerCountOutputTypeCountTransformerReceivingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransformerReceivingWhereInput
+}
+
+/**
+ * TransformerCountOutputType without action
+ */
+export type TransformerCountOutputTypeCountSalvageDamageDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SalvageDamageDetailsWhereInput
+}
+
+/**
+ * TransformerCountOutputType without action
+ */
+export type TransformerCountOutputTypeCountServiceOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ServiceOrderWhereInput
+}
+
+/**
+ * TransformerCountOutputType without action
+ */
+export type TransformerCountOutputTypeCountOilTestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OilTestWhereInput
+}
+
 
 export type TransformerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -613,6 +1062,11 @@ export type TransformerSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   createdAt?: boolean
   updatedAt?: boolean
   manufacturer?: boolean | Prisma.ManufacturerDefaultArgs<ExtArgs>
+  transformerReceivings?: boolean | Prisma.Transformer$transformerReceivingsArgs<ExtArgs>
+  salvageDamageDetails?: boolean | Prisma.Transformer$salvageDamageDetailsArgs<ExtArgs>
+  serviceOrders?: boolean | Prisma.Transformer$serviceOrdersArgs<ExtArgs>
+  oilTests?: boolean | Prisma.Transformer$oilTestsArgs<ExtArgs>
+  _count?: boolean | Prisma.TransformerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["transformer"]>
 
 export type TransformerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -653,6 +1107,11 @@ export type TransformerSelectScalar = {
 export type TransformerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "manufacturerId" | "serial" | "kva" | "phase" | "manufactureYear" | "createdAt" | "updatedAt", ExtArgs["result"]["transformer"]>
 export type TransformerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manufacturer?: boolean | Prisma.ManufacturerDefaultArgs<ExtArgs>
+  transformerReceivings?: boolean | Prisma.Transformer$transformerReceivingsArgs<ExtArgs>
+  salvageDamageDetails?: boolean | Prisma.Transformer$salvageDamageDetailsArgs<ExtArgs>
+  serviceOrders?: boolean | Prisma.Transformer$serviceOrdersArgs<ExtArgs>
+  oilTests?: boolean | Prisma.Transformer$oilTestsArgs<ExtArgs>
+  _count?: boolean | Prisma.TransformerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TransformerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   manufacturer?: boolean | Prisma.ManufacturerDefaultArgs<ExtArgs>
@@ -665,6 +1124,10 @@ export type $TransformerPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "Transformer"
   objects: {
     manufacturer: Prisma.$ManufacturerPayload<ExtArgs>
+    transformerReceivings: Prisma.$TransformerReceivingPayload<ExtArgs>[]
+    salvageDamageDetails: Prisma.$SalvageDamageDetailsPayload<ExtArgs>[]
+    serviceOrders: Prisma.$ServiceOrderPayload<ExtArgs>[]
+    oilTests: Prisma.$OilTestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1070,6 +1533,10 @@ readonly fields: TransformerFieldRefs;
 export interface Prisma__TransformerClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   manufacturer<T extends Prisma.ManufacturerDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ManufacturerDefaultArgs<ExtArgs>>): Prisma.Prisma__ManufacturerClient<runtime.Types.Result.GetResult<Prisma.$ManufacturerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  transformerReceivings<T extends Prisma.Transformer$transformerReceivingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transformer$transformerReceivingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransformerReceivingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  salvageDamageDetails<T extends Prisma.Transformer$salvageDamageDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transformer$salvageDamageDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SalvageDamageDetailsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  serviceOrders<T extends Prisma.Transformer$serviceOrdersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transformer$serviceOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ServiceOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  oilTests<T extends Prisma.Transformer$oilTestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Transformer$oilTestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OilTestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1505,6 +1972,102 @@ export type TransformerDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many Transformers to delete.
    */
   limit?: number
+}
+
+/**
+ * Transformer.transformerReceivings
+ */
+export type Transformer$transformerReceivingsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TransformerReceiving
+   */
+  select?: Prisma.TransformerReceivingSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TransformerReceiving
+   */
+  omit?: Prisma.TransformerReceivingOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransformerReceivingInclude<ExtArgs> | null
+  where?: Prisma.TransformerReceivingWhereInput
+  orderBy?: Prisma.TransformerReceivingOrderByWithRelationInput | Prisma.TransformerReceivingOrderByWithRelationInput[]
+  cursor?: Prisma.TransformerReceivingWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransformerReceivingScalarFieldEnum | Prisma.TransformerReceivingScalarFieldEnum[]
+}
+
+/**
+ * Transformer.salvageDamageDetails
+ */
+export type Transformer$salvageDamageDetailsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SalvageDamageDetails
+   */
+  select?: Prisma.SalvageDamageDetailsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SalvageDamageDetails
+   */
+  omit?: Prisma.SalvageDamageDetailsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SalvageDamageDetailsInclude<ExtArgs> | null
+  where?: Prisma.SalvageDamageDetailsWhereInput
+  orderBy?: Prisma.SalvageDamageDetailsOrderByWithRelationInput | Prisma.SalvageDamageDetailsOrderByWithRelationInput[]
+  cursor?: Prisma.SalvageDamageDetailsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SalvageDamageDetailsScalarFieldEnum | Prisma.SalvageDamageDetailsScalarFieldEnum[]
+}
+
+/**
+ * Transformer.serviceOrders
+ */
+export type Transformer$serviceOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ServiceOrder
+   */
+  select?: Prisma.ServiceOrderSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ServiceOrder
+   */
+  omit?: Prisma.ServiceOrderOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ServiceOrderInclude<ExtArgs> | null
+  where?: Prisma.ServiceOrderWhereInput
+  orderBy?: Prisma.ServiceOrderOrderByWithRelationInput | Prisma.ServiceOrderOrderByWithRelationInput[]
+  cursor?: Prisma.ServiceOrderWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ServiceOrderScalarFieldEnum | Prisma.ServiceOrderScalarFieldEnum[]
+}
+
+/**
+ * Transformer.oilTests
+ */
+export type Transformer$oilTestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OilTest
+   */
+  select?: Prisma.OilTestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OilTest
+   */
+  omit?: Prisma.OilTestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OilTestInclude<ExtArgs> | null
+  where?: Prisma.OilTestWhereInput
+  orderBy?: Prisma.OilTestOrderByWithRelationInput | Prisma.OilTestOrderByWithRelationInput[]
+  cursor?: Prisma.OilTestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OilTestScalarFieldEnum | Prisma.OilTestScalarFieldEnum[]
 }
 
 /**

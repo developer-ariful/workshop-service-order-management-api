@@ -15,3 +15,108 @@ export const TransformerPhase = {
 } as const
 
 export type TransformerPhase = (typeof TransformerPhase)[keyof typeof TransformerPhase]
+
+
+export const ReceiverCondition = {
+  GOOD: 'GOOD',
+  DAMAGE: 'DAMAGE',
+  SALVAGE: 'SALVAGE'
+} as const
+
+export type ReceiverCondition = (typeof ReceiverCondition)[keyof typeof ReceiverCondition]
+
+
+export const Severity = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type Severity = (typeof Severity)[keyof typeof Severity]
+
+
+export const ServiceOrderStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  PAUSED: 'PAUSED',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  ON_HOLD: 'ON_HOLD'
+} as const
+
+export type ServiceOrderStatus = (typeof ServiceOrderStatus)[keyof typeof ServiceOrderStatus]
+
+
+export const RepairStageStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  SKIPPED: 'SKIPPED'
+} as const
+
+export type RepairStageStatus = (typeof RepairStageStatus)[keyof typeof RepairStageStatus]
+
+
+export const Priority = {
+  LOW: 'LOW',
+  NORMAL: 'NORMAL',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type Priority = (typeof Priority)[keyof typeof Priority]
+
+
+export const ApprovalStep = {
+  INITIAL_ASSESSMENT: 'INITIAL_ASSESSMENT',
+  COST_APPROVAL: 'COST_APPROVAL',
+  REPAIR_START: 'REPAIR_START',
+  PRE_OIL_TEST: 'PRE_OIL_TEST',
+  FINAL_APPROVAL: 'FINAL_APPROVAL'
+} as const
+
+export type ApprovalStep = (typeof ApprovalStep)[keyof typeof ApprovalStep]
+
+
+export const ApprovalStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CONDITION: 'CONDITION'
+} as const
+
+export type ApprovalStatus = (typeof ApprovalStatus)[keyof typeof ApprovalStatus]
+
+
+export const OilTestStatus = {
+  PENDING: 'PENDING',
+  IN_PROGRESS: 'IN_PROGRESS',
+  PASSED: 'PASSED',
+  FAILED: 'FAILED',
+  CONDITION: 'CONDITION'
+} as const
+
+export type OilTestStatus = (typeof OilTestStatus)[keyof typeof OilTestStatus]
+
+
+export const UserRole = {
+  LINEMAN_GRADE_1: 'LINEMAN_GRADE_1',
+  LINE_TECHNICIAN: 'LINE_TECHNICIAN',
+  JUNIOR_ENGINEER: 'JUNIOR_ENGINEER',
+  ASSISTANT_JUNIOR_ENGINEER: 'ASSISTANT_JUNIOR_ENGINEER',
+  AGM_EC: 'AGM_EC',
+  DGM_TECH: 'DGM_TECH',
+  GM: 'GM'
+} as const
+
+export type UserRole = (typeof UserRole)[keyof typeof UserRole]
+
+
+export const WorkerType = {
+  SKILLED: 'SKILLED',
+  UNSKILLED: 'UNSKILLED'
+} as const
+
+export type WorkerType = (typeof WorkerType)[keyof typeof WorkerType]

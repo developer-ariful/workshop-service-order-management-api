@@ -27,3 +27,58 @@ export type Manufacturer = Prisma.ManufacturerModel
  * 
  */
 export type Transformer = Prisma.TransformerModel
+/**
+ * Model User
+ * 
+ */
+export type User = Prisma.UserModel
+/**
+ * Model Worker
+ * 
+ */
+export type Worker = Prisma.WorkerModel
+/**
+ * Model TransformerReceiving
+ * 
+ */
+export type TransformerReceiving = Prisma.TransformerReceivingModel
+/**
+ * Model SalvageDamageDetails
+ * 
+ */
+export type SalvageDamageDetails = Prisma.SalvageDamageDetailsModel
+/**
+ * Model ServiceOrder
+ * 
+ */
+export type ServiceOrder = Prisma.ServiceOrderModel
+/**
+ * Model RepairStage
+ * 
+ */
+export type RepairStage = Prisma.RepairStageModel
+/**
+ * Model ServiceOrderAssignment
+ * 
+ */
+export type ServiceOrderAssignment = Prisma.ServiceOrderAssignmentModel
+/**
+ * Model Part
+ * 
+ */
+export type Part = Prisma.PartModel
+/**
+ * Model OrderParts
+ * 
+ */
+export type OrderParts = Prisma.OrderPartsModel
+/**
+ * Model Approval
+ * 
+ */
+export type Approval = Prisma.ApprovalModel
+/**
+ * Model OilTest
+ * 
+ */
+export type OilTest = Prisma.OilTestModel

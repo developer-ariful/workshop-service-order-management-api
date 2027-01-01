@@ -1,43 +1,363 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generator"
+}
 
 datasource db {
   provider = "postgresql"
 }
 
-generator client {
-  provider = "prisma-client"
-  output = "./generator"
-}
-enum TransformerPhase {
-  SINGLE_PHASE
-  THREE_PHASE
-}
-
+// ==================== CORE ENTITIES ====================
 model Manufacturer {
   id           String        @id @default(uuid()) @db.Uuid
   name         String        @unique @db.VarChar(100)
-  transformers Transformer[]
   createdAt    DateTime      @default(now()) @map("created_at")
   updatedAt    DateTime      @updatedAt @map("updated_at")
+  transformers Transformer[]
 
   @@map("manufacturers")
 }
 
 model Transformer {
-  id              String           @id @default(uuid()) @db.Uuid
-  manufacturerId  String           @map("manufacturer_id") @db.Uuid
-  serial          String           @db.VarChar(100)
-  kva             Decimal          @db.Decimal(6, 1)
-  phase           TransformerPhase
-  manufactureYear Int              @map("manufacture_year")
-
-  manufacturer Manufacturer @relation(fields: [manufacturerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
-
-
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  id                    String                 @id @default(uuid()) @db.Uuid
+  manufacturerId        String                 @map("manufacturer_id") @db.Uuid
+  serial                String                 @db.VarChar(100)
+  kva                   Decimal                @db.Decimal(6, 1)
+  phase                 TransformerPhase
+  manufactureYear       Int                    @map("manufacture_year")
+  createdAt             DateTime               @default(now()) @map("created_at")
+  updatedAt             DateTime               @updatedAt @map("updated_at")
+  manufacturer          Manufacturer           @relation(fields: [manufacturerId], references: [id])
+  transformerReceivings TransformerReceiving[]
+  salvageDamageDetails  SalvageDamageDetails[]
+  serviceOrders         ServiceOrder[]
+  oilTests              OilTest[]
 
   @@unique([manufacturerId, serial])
   @@index([serial])
   @@index([manufacturerId])
   @@map("transformers")
+}
+
+// ==================== USER MANAGEMENT ====================
+
+model User {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(100)
+  email       String   @unique @db.VarChar(100)
+  phone       String   @unique @db.VarChar(20)
+  password    String   @db.VarChar(255)
+  designation String   @db.VarChar(100)
+  role        UserRole
+  office      String   @db.VarChar(100)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  receivings           TransformerReceiving[] @relation("receivedBy")
+  serviceOrdersCreated ServiceOrder[]         @relation("createdBy")
+  approvals            Approval[]
+
+  @@index([phone])
+  @@index([role])
+  @@map("users")
+}
+
+model Worker {
+  id                       String     @id @default(uuid()) @db.Uuid
+  name                     String     @db.VarChar(100)
+  phone                    String     @unique @db.VarChar(20)
+  backupPhoneNumber        String?    @map("backup_phone_number") @db.VarChar(20)
+  address                  String     @db.Text
+  pictureUrl               String?    @map("picture_url") @db.VarChar(255)
+  workerType               WorkerType @map("worker_type")
+  educationalQualification String?    @map("educational_qualification") @db.VarChar(100)
+  joinDate                 DateTime   @map("join_date") @db.Date
+  promotionDate            DateTime?  @map("promotion_date") @db.Date
+  joinReferenceBy          String?    @map("join_reference_by") @db.VarChar(100)
+  isActive                 Boolean    @default(true) @map("is_active")
+  createdAt                DateTime   @default(now()) @map("created_at")
+  updatedAt                DateTime   @updatedAt @map("updated_at")
+
+  serviceOrderAssignments ServiceOrderAssignment[]
+
+  @@index([phone])
+  @@index([workerType])
+  @@index([isActive])
+  @@map("workers")
+}
+
+// ==================== RECEIVING & DAMAGE ====================
+
+model TransformerReceiving {
+  id            String            @id @default(uuid()) @db.Uuid
+  transformerId String            @map("transformer_id") @db.Uuid
+  receivedBy    String            @map("received_by") @db.Uuid
+  receivedAt    DateTime          @default(now()) @map("received_at")
+  condition     ReceiverCondition
+  notes         String?           @db.Text
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+
+  transformer          Transformer            @relation(fields: [transformerId], references: [id])
+  receivedByUser       User                   @relation("receivedBy", fields: [receivedBy], references: [id])
+  salvageDamageDetails SalvageDamageDetails[]
+  serviceOrders        ServiceOrder[]
+
+  @@index([transformerId])
+  @@index([receivedBy])
+  @@map("transformer_receiving")
+}
+
+model SalvageDamageDetails {
+  id                  String   @id @default(uuid()) @db.Uuid
+  receivingId         String   @map("receiving_id") @db.Uuid
+  transformerId       String   @map("transformer_id") @db.Uuid
+  damageType          String   @db.VarChar(100)
+  severity            Severity
+  description         String   @db.Text
+  estimatedRepairCost Decimal  @map("estimated_repair_cost") @db.Decimal(10, 2)
+  isSalvageValue      Boolean  @map("is_salvageable")
+  salvageValue        Decimal? @map("salvage_value") @db.Decimal(10, 2)
+  createdAt           DateTime @default(now()) @map("created_at")
+  updated_at          DateTime @updatedAt @map("updated_at")
+
+  receiving   TransformerReceiving @relation(fields: [receivingId], references: [id])
+  transformer Transformer          @relation(fields: [transformerId], references: [id])
+
+  @@index([receivingId])
+  @@index([transformerId])
+  @@map("salvage_damage_details")
+}
+
+// ==================== SERVICE ORDERS & REPAIR ====================
+
+model ServiceOrder {
+  id            String             @id @default(uuid()) @db.Uuid
+  transformerId String             @map("transformer_id") @db.Uuid
+  receivingId   String             @map("receiving_id") @db.Uuid
+  createdBy     String             @map("created_by") @db.Uuid
+  status        ServiceOrderStatus @default(PENDING)
+  priority      Priority           @default(NORMAL)
+  estimatedCost Decimal?           @map("estimated_cost") @db.Decimal(10, 2)
+  actualCost    Decimal?           @map("actual_cost") @db.Decimal(10, 2)
+  startedAt     DateTime?          @map("started_at")
+  completedAt   DateTime?          @map("completed_at")
+  createdAt     DateTime           @default(now()) @map("created_at")
+  updatedAt     DateTime           @updatedAt @map("updated_at")
+
+  transformer   Transformer              @relation(fields: [transformerId], references: [id])
+  receiving     TransformerReceiving     @relation(fields: [receivingId], references: [id])
+  createdByUser User                     @relation("createdBy", fields: [createdBy], references: [id])
+  repairStages  RepairStage[]
+  assignments   ServiceOrderAssignment[]
+  orderParts    OrderParts[]
+  approvals     Approval[]
+  oilTest       OilTest[]
+
+  @@index([transformerId])
+  @@index([receivingId])
+  @@index([status])
+  @@map("service_orders")
+}
+
+model RepairStage {
+  id             String            @id @default(uuid()) @db.Uuid
+  serviceOrderId String            @map("service_order_id") @db.Uuid
+  stageNumber    Int               @map("stage_number")
+  stageName      String            @db.VarChar(100)
+  description    String?           @db.Text
+  status         RepairStageStatus @default(PENDING)
+  expectedDays   Int?              @map("expected_days")
+  actualDays     Int?              @map("actual_days")
+  startedAt      DateTime?         @map("started_at")
+  completedAt    DateTime?         @map("completed_at")
+  createdAt      DateTime          @default(now()) @map("created_at")
+  updatedAt      DateTime          @updatedAt @map("updated_at")
+
+  serviceOrder ServiceOrder @relation(fields: [serviceOrderId], references: [id])
+
+  @@unique([serviceOrderId, stageNumber])
+  @@index([serviceOrderId])
+  @@map("repair_stages")
+}
+
+model ServiceOrderAssignment {
+  id             String    @id @default(uuid()) @db.Uuid
+  serviceOrderId String    @map("service_order_id") @db.Uuid
+  workerId       String    @map("worker_id") @db.Uuid
+  assignedAt     DateTime  @default(now()) @map("assigned_at")
+  completedAt    DateTime? @map("completed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  serviceOrder ServiceOrder @relation(fields: [serviceOrderId], references: [id])
+  worker       Worker       @relation(fields: [workerId], references: [id])
+
+  @@index([serviceOrderId])
+  @@index([workerId])
+  @@map("service_order_assignments")
+}
+
+// ==================== PARTS & MATERIALS ====================
+model Part {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @unique @db.VarChar(100)
+  description String?  @db.Text
+  unitPrice   Decimal  @map("unit_price") @db.Decimal(10, 2)
+  quantity    Int      @default(0)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  orderParts OrderParts[]
+
+  @@map("parts")
+}
+
+model OrderParts {
+  id             String    @id @default(uuid()) @db.Uuid
+  serviceOrderId String    @map("service_order_id") @db.Uuid
+  partId         String    @map("part_id") @db.Uuid
+  quantity       Int
+  unitPrice      Decimal   @map("unit_price") @db.Decimal(10, 2)
+  totalPrice     Decimal   @map("total_price") @db.Decimal(10, 2)
+  usedAt         DateTime? @map("used_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  serviceOrder ServiceOrder @relation(fields: [serviceOrderId], references: [id])
+  part         Part         @relation(fields: [partId], references: [id])
+
+  @@index([serviceOrderId])
+  @@index([partId])
+  @@map("order_parts")
+}
+
+// ==================== Approval ====================
+
+model Approval {
+  id             String         @id @default(uuid()) @db.Uuid
+  serviceOrderId String         @map("service_order_id") @db.Uuid
+  approvalStep   ApprovalStep
+  approvedBy     String         @map("approved_by") @db.Uuid
+  status         ApprovalStatus @default(PENDING)
+  notes          String?        @db.Text
+  approvedAt     DateTime?      @map("approved_at")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  serviceOrder ServiceOrder @relation(fields: [serviceOrderId], references: [id])
+  user         User         @relation(fields: [approvedBy], references: [id])
+
+  @@unique([serviceOrderId, approvalStep])
+  @@index([serviceOrderId])
+  @@index([approvalStep])
+  @@map("approvals")
+}
+
+// ==================== OIL TEST ====================
+model OilTest {
+  id             String   @id @default(uuid()) @db.Uuid
+  serviceOrderId String   @map("service_order_id") @db.Uuid
+  transformerId  String   @map("transformer_id") @db.Uuid
+  testDate       DateTime @default(now()) @map("test_date")
+
+  // Test Result
+  moistureContent    Decimal? @map("moisture_content") @db.Decimal(5, 2)
+  acidNumber         Decimal? @map("acid_number") @db.Decimal(5, 2)
+  breakdownVoltage   Decimal? @map("breakdown_voltage") @db.Decimal(5, 2)
+  interfacialTension Decimal? @map("interfacial_tension") @db.Decimal(5, 2)
+  viscosity          Decimal? @db.Decimal(5, 2)
+
+  testStatus OilTestStatus @default(PENDING)
+  remarks    String?       @db.Text
+  createdAt  DateTime      @default(now()) @map("created_at")
+  updatedAt  DateTime      @updatedAt @map("updated_at")
+
+  serviceOrder ServiceOrder @relation(fields: [serviceOrderId], references: [id])
+  transformer  Transformer  @relation(fields: [transformerId], references: [id])
+
+  @@index([serviceOrderId])
+  @@index([transformerId])
+  @@map("oil_tests")
+}
+
+// ==================== ENUMS ====================
+enum TransformerPhase {
+  SINGLE_PHASE
+  THREE_PHASE
+}
+
+enum ReceiverCondition {
+  GOOD
+  DAMAGE
+  SALVAGE
+}
+
+enum Severity {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum ServiceOrderStatus {
+  PENDING
+  IN_PROGRESS
+  PAUSED
+  COMPLETED
+  CANCELLED
+  ON_HOLD
+}
+
+enum RepairStageStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+enum Priority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum ApprovalStep {
+  INITIAL_ASSESSMENT
+  COST_APPROVAL
+  REPAIR_START
+  PRE_OIL_TEST
+  FINAL_APPROVAL
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CONDITION
+}
+
+enum OilTestStatus {
+  PENDING
+  IN_PROGRESS
+  PASSED
+  FAILED
+  CONDITION
+}
+
+enum UserRole {
+  LINEMAN_GRADE_1
+  LINE_TECHNICIAN
+  JUNIOR_ENGINEER
+  ASSISTANT_JUNIOR_ENGINEER
+  AGM_EC
+  DGM_TECH
+  GM
+}
+
+enum WorkerType {
+  SKILLED
+  UNSKILLED
 }

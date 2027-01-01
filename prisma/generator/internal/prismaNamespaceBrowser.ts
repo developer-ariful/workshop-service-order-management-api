@@ -52,7 +52,18 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   Manufacturer: 'Manufacturer',
-  Transformer: 'Transformer'
+  Transformer: 'Transformer',
+  User: 'User',
+  Worker: 'Worker',
+  TransformerReceiving: 'TransformerReceiving',
+  SalvageDamageDetails: 'SalvageDamageDetails',
+  ServiceOrder: 'ServiceOrder',
+  RepairStage: 'RepairStage',
+  ServiceOrderAssignment: 'ServiceOrderAssignment',
+  Part: 'Part',
+  OrderParts: 'OrderParts',
+  Approval: 'Approval',
+  OilTest: 'OilTest'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -95,6 +106,184 @@ export const TransformerScalarFieldEnum = {
 export type TransformerScalarFieldEnum = (typeof TransformerScalarFieldEnum)[keyof typeof TransformerScalarFieldEnum]
 
 
+export const UserScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  password: 'password',
+  designation: 'designation',
+  role: 'role',
+  office: 'office',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const WorkerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  phone: 'phone',
+  backupPhoneNumber: 'backupPhoneNumber',
+  address: 'address',
+  pictureUrl: 'pictureUrl',
+  workerType: 'workerType',
+  educationalQualification: 'educationalQualification',
+  joinDate: 'joinDate',
+  promotionDate: 'promotionDate',
+  joinReferenceBy: 'joinReferenceBy',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type WorkerScalarFieldEnum = (typeof WorkerScalarFieldEnum)[keyof typeof WorkerScalarFieldEnum]
+
+
+export const TransformerReceivingScalarFieldEnum = {
+  id: 'id',
+  transformerId: 'transformerId',
+  receivedBy: 'receivedBy',
+  receivedAt: 'receivedAt',
+  condition: 'condition',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type TransformerReceivingScalarFieldEnum = (typeof TransformerReceivingScalarFieldEnum)[keyof typeof TransformerReceivingScalarFieldEnum]
+
+
+export const SalvageDamageDetailsScalarFieldEnum = {
+  id: 'id',
+  receivingId: 'receivingId',
+  transformerId: 'transformerId',
+  damageType: 'damageType',
+  severity: 'severity',
+  description: 'description',
+  estimatedRepairCost: 'estimatedRepairCost',
+  isSalvageValue: 'isSalvageValue',
+  salvageValue: 'salvageValue',
+  createdAt: 'createdAt',
+  updated_at: 'updated_at'
+} as const
+
+export type SalvageDamageDetailsScalarFieldEnum = (typeof SalvageDamageDetailsScalarFieldEnum)[keyof typeof SalvageDamageDetailsScalarFieldEnum]
+
+
+export const ServiceOrderScalarFieldEnum = {
+  id: 'id',
+  transformerId: 'transformerId',
+  receivingId: 'receivingId',
+  createdBy: 'createdBy',
+  status: 'status',
+  priority: 'priority',
+  estimatedCost: 'estimatedCost',
+  actualCost: 'actualCost',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServiceOrderScalarFieldEnum = (typeof ServiceOrderScalarFieldEnum)[keyof typeof ServiceOrderScalarFieldEnum]
+
+
+export const RepairStageScalarFieldEnum = {
+  id: 'id',
+  serviceOrderId: 'serviceOrderId',
+  stageNumber: 'stageNumber',
+  stageName: 'stageName',
+  description: 'description',
+  status: 'status',
+  expectedDays: 'expectedDays',
+  actualDays: 'actualDays',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type RepairStageScalarFieldEnum = (typeof RepairStageScalarFieldEnum)[keyof typeof RepairStageScalarFieldEnum]
+
+
+export const ServiceOrderAssignmentScalarFieldEnum = {
+  id: 'id',
+  serviceOrderId: 'serviceOrderId',
+  workerId: 'workerId',
+  assignedAt: 'assignedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ServiceOrderAssignmentScalarFieldEnum = (typeof ServiceOrderAssignmentScalarFieldEnum)[keyof typeof ServiceOrderAssignmentScalarFieldEnum]
+
+
+export const PartScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  unitPrice: 'unitPrice',
+  quantity: 'quantity',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PartScalarFieldEnum = (typeof PartScalarFieldEnum)[keyof typeof PartScalarFieldEnum]
+
+
+export const OrderPartsScalarFieldEnum = {
+  id: 'id',
+  serviceOrderId: 'serviceOrderId',
+  partId: 'partId',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  totalPrice: 'totalPrice',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrderPartsScalarFieldEnum = (typeof OrderPartsScalarFieldEnum)[keyof typeof OrderPartsScalarFieldEnum]
+
+
+export const ApprovalScalarFieldEnum = {
+  id: 'id',
+  serviceOrderId: 'serviceOrderId',
+  approvalStep: 'approvalStep',
+  approvedBy: 'approvedBy',
+  status: 'status',
+  notes: 'notes',
+  approvedAt: 'approvedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ApprovalScalarFieldEnum = (typeof ApprovalScalarFieldEnum)[keyof typeof ApprovalScalarFieldEnum]
+
+
+export const OilTestScalarFieldEnum = {
+  id: 'id',
+  serviceOrderId: 'serviceOrderId',
+  transformerId: 'transformerId',
+  testDate: 'testDate',
+  moistureContent: 'moistureContent',
+  acidNumber: 'acidNumber',
+  breakdownVoltage: 'breakdownVoltage',
+  interfacialTension: 'interfacialTension',
+  viscosity: 'viscosity',
+  testStatus: 'testStatus',
+  remarks: 'remarks',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OilTestScalarFieldEnum = (typeof OilTestScalarFieldEnum)[keyof typeof OilTestScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -109,4 +298,12 @@ export const QueryMode = {
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
