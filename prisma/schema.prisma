@@ -1,0 +1,43 @@
+
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client"
+  output = "./generator"
+}
+enum TransformerPhase {
+  SINGLE_PHASE
+  THREE_PHASE
+}
+
+model Manufacturer {
+  id           String        @id @default(uuid()) @db.Uuid
+  name         String        @unique @db.VarChar(100)
+  transformers Transformer[]
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  @@map("manufacturers")
+}
+
+model Transformer {
+  id              String           @id @default(uuid()) @db.Uuid
+  manufacturerId  String           @map("manufacturer_id") @db.Uuid
+  serial          String           @db.VarChar(100)
+  kva             Decimal          @db.Decimal(6, 1)
+  phase           TransformerPhase
+  manufactureYear Int              @map("manufacture_year")
+
+  manufacturer Manufacturer @relation(fields: [manufacturerId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([manufacturerId, serial])
+  @@index([serial])
+  @@index([manufacturerId])
+  @@map("transformers")
+}
